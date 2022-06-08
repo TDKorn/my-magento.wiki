@@ -83,3 +83,12 @@ class Client
                           
 ```
 
+<br>
+
+# magento.clients.AuthenticationError
+
+```python
+class AuthenticationError(Exception)
+
+    """This isn't released yet nvm"""
+```
