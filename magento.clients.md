@@ -1,4 +1,4 @@
-### magento.clients.Client
+# magento.clients.Client
 
 
 ```python
@@ -26,10 +26,8 @@ class Client
 </p><br>
 
 
-
-```python
-   Relevant Methods
-   
+##  Instance Methods
+```python 
    authenticate(self) -> bool
        """Request access token from the authentication endpoint."""
  
@@ -44,17 +42,21 @@ class Client
  
    validate(self)
        """Sends an authorized request to a standard API endpoint"""
+
+ ```
+
+## Class Methods
  
-   ----------------------------------------------------------------------
-   Class Methods
-    
+```python
    @classmethod
    new(cls) -> cls
       """Prompts for input to log in to the API. Returns a client after validating the token"""
- 
-   ----------------------------------------------------------------------
-   Properties
-   
+
+```
+
+## Properties 
+
+```python
    @property
    orders
    """Returns a magento.search.OrderSearch object"""
