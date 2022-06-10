@@ -1,3 +1,2 @@
 Welcome to the my-magento wiki!
-
-what is this
+It is incomplete and not something I am proud of. But I am trying.
