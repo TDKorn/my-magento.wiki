@@ -92,7 +92,7 @@ options.update(kwargs)
 
 <br>
 
-#### Sample Usage: Filters/Filter Groups
+### Sample Usage: Filters/Filter Groups
 
 Let's say we want to find products that are
 1. Disabled **OR** Virtual &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **AND**
