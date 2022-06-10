@@ -131,6 +131,14 @@ print(search.result_count)
 print(search.result)
 ```
 
+The keywords aren't required, of course. That same query written by anyone remotely sane:
+```python
+# Group 0 Criteria
+search.add_criteria('status', Product.STATUS_DISABLED).add_criteria('type_id', 'virtual', filter=1)
+# Group 1 Criteria
+search.add_criteria('created_at', '2018-01-01', condition='lt', group=1)
+
+```
 For more information please see the official Magento documentation: [Search using REST endpoints](https://devdocs.magento.com/guides/v2.4/rest/performing-searches.html)
 
 <br>
