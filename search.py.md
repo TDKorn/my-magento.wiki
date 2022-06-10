@@ -1,9 +1,7 @@
-# search.py
-
 The `search` module contains the base `SearchQuery` class, as well as all of its endpoint-specific subclasses.
 
 
-## magento.search.SearchQuery
+# magento.search.SearchQuery
 
 
 ```python
@@ -21,7 +19,7 @@ class SearchQuery:
         """
 ```
 
-### Adding Criteria    
+## Adding Criteria    
 Use the `add_criteria()` method to add criteria to your query
 
 ```python
@@ -42,7 +40,7 @@ Since the method returns the SearchQuery object, it can be called repeatedly
 
 <br>
 
-### Additional Search Criteria Options
+## Additional Search Criteria Options
 
 When adding search criteria with ```add_criteria()```, the following keyword arguments can be included 
 
@@ -64,7 +62,7 @@ options.update(kwargs)
 ```
 
 
-#### Conditions
+### Conditions
   - When making a search request, criteria is evaluated using ```{field}{condition}{value}```
   - The below table includes some of the available `condition` values that can be used. For a full list, please see [the official documentation](https://devdocs.magento.com/guides/v2.4/rest/performing-searches.html)
 
@@ -82,7 +80,7 @@ options.update(kwargs)
 
 <br>
 
-#### Filters and Filter Groups
+### Filters and Filter Groups
 
 - Each filter specifies the `field`, `condition`, and `value` of the criteria
 - Searches that are filtered on multiple criteria require you to specify the criteria's filter and filter group index
@@ -94,7 +92,7 @@ options.update(kwargs)
 
 <br>
 
-### Sample Usage: Filters/Filter Groups
+#### Sample Usage: Filters/Filter Groups
 
 Let's say we want to find products that are
 1. Disabled **OR** Virtual &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **AND**
@@ -137,7 +135,7 @@ For more information please see the official Magento documentation: [Search usin
 
 <br>
 
-### Additional Methods
+## Additional Methods
 Eventually, I will write the rest of this. And the other 4(?) classes in this module. How do people have time for all this
 
 
