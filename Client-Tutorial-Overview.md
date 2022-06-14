@@ -17,17 +17,12 @@ and ensuring that `Sales`, `Catalog`, `Customers`, and all other desired resourc
 
 Authentication is very straightforward
 1. Initialize a `Client` using your Magento Admin login credentials
-2. Request a token either by specifying `login=True` at the time of `Client` instantiation, or by calling `authenticate()` at any point afterwards
+2. Request a token either by specifying `login=True` (or nothing) at the time of `Client` instantiation , or by calling `authenticate()` at any point afterwards
 
 ```python
 from magento import Client
 
-api = Client(
-  domain='website.com',
-  username='username',
-  password='password',
-  login = False
-)
+api = Client('website.com','username', 'password', login=False)
 api.authenticate()
 ```
 
