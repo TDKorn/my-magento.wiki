@@ -8,10 +8,6 @@ It is incomplete and not something I am proud of. But I am trying.
 
 ***
 
-ahhh
-
-***
-
 
 ## [ Search Help](https://github.com/TDKorn/my-magento/wiki/Search-Tutorial-Overview) 
 
