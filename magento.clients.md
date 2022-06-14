@@ -1,5 +1,9 @@
 # magento.clients.Client
-
+This was literally taken from going like
+```python
+help(client)
+```
+I wish I was joking but I am not so read if you want (or don't)
 
 ```python
 
