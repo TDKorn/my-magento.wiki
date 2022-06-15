@@ -1,7 +1,4 @@
-
-***
-
-### Configure the Magento Account
+## Configure the Magento Account
 
 The Magento account you use must be assigned a **User Role** that has the appropriate API resources include in its **Resource Access** settings 
 
@@ -11,9 +8,9 @@ System -> Permissions -> User Roles -> {Role} -> Role Resources -> Resource Acce
 ```
 and ensuring that `Sales`, `Catalog`, `Customers`, and all other desired resources are included
 
-***
+<br>
 
-### Initialize and Authenticate a Client
+## Initialize and Authenticate a Client
 
 Authentication is very straightforward
 1. Initialize a `Client` using your Magento Admin login credentials
@@ -46,18 +43,18 @@ User Agent: >?
 Access Token:  eyJraWQiIxIiwiYWxnIjoiSFMyNTYifQ.eyJ1aWQiOjI3LCJ1dHlwaWQiOjIsImlhdCI6MTY1NTE4MjU0MywiZXhwIjoxNjU1MTg2MTQzfQ.AbtkboAG_5R6CTsHmZwu_DiINJ7BKQ0_5sqHGJqcJVk
 ```
 
-***
+<br>
 
-### View/Validate the Access Token
+## View/Validate the Access Token
 The access token currently in use by a `Client` object can be accessed via its
 - `ACCESS_TOKEN` - instance attribute that stores the token
 - `token` - property that calls `authenticate()` if no `ACCESS_TOKEN` has been set
 
 You can call the `validate()` method to verify that the access token isn't expired
 
-***
+<br>
 
-### Saving/Loading Client Configurations
+## Saving/Loading Client Configurations
 
 A `Client` instance can be saved to/loaded from various formats
 ```python
@@ -75,9 +72,9 @@ json_dict = json.loads(api.to_json())
 dict_api = Client(**json_dict, login=False)
 ```
 
-***
+<br>
 
-### Manually Set the Access Token
+## Manually Set the Access Token
 
 If you'd like to use this package but your site doesn't use the standard token authentication endpoint/workflow (ex. it uses 2FA), you can simply generate the token as you normally would, then set the `Client` access token manually. This can be done multiple ways: 
 
