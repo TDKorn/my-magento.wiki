@@ -79,8 +79,6 @@ options.update(kwargs)
 | "neq"     |             !=             |                                                                                                        |
 | "in"      |            `in`            | Value must be a comma separated list. Matches are determined using<br/>```field in value.split(",")``` |
 
-<br>
-
 
 ***
 
@@ -94,7 +92,6 @@ options.update(kwargs)
   - This means you don't need to specify these options unless you have multiple filters or filter groups
   - This also means if you try to search on multiple criteria, and your results looks kinda ✨glonky✨, this is probably why
 
-<br>
 
 ***
 
