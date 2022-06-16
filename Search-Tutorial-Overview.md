@@ -81,7 +81,8 @@ options.update(kwargs)
 
 <br>
 
-*
+
+***
 
 ### Filters and Filter Groups
 
@@ -95,7 +96,7 @@ options.update(kwargs)
 
 <br>
 
-*
+***
 
 ### Sample Usage: Filters/Filter Groups
 
