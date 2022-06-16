@@ -1,9 +1,15 @@
-# magento.clients.Client
+# [magento.clients module](https://github.com/TDKorn/my-magento/blob/main/magento/clients.py)
+
+Module containing the main ```Client``` class (for interacting with the API) as well as ```AuthenticationError``` (for handling authentication errors
+
+
+
+## [magento.Client](https://github.com/TDKorn/my-magento/blob/main/magento/clients.py)
 This was literally taken from going like
 ```python
 help(client)
 ```
-I wish I was joking but I am not so read if you want (or don't)
+I wish I was joking but I am not. Read if you want (or don't)
 
 ```python
 
@@ -89,10 +95,16 @@ class Client
 
 <br>
 
-# magento.clients.AuthenticationError
-
+## [```magento.clients.AuthenticationError```](https://github.com/TDKorn/my-magento/blob/39154a0fe65dbaa6b2eae5a59238c80d87d5f7a5/magento/clients.py#L194)
 ```python
-class AuthenticationError(Exception)
-
-    """This isn't released yet nvm"""
+class AuthenticationError(Exception):
+    
+    def __init__(self, client: Client, msg=None, response: requests.Response = None):
 ```
+ - ```AuthenticationError``` - exception class written specifically for token authentication errors
+    * Should be flexible enough to handle most bad API responses though
+* Accepts a ```Client``` and ```response``` as parameters
+   - ```Client``` is used solely for its logger
+   - ```response``` is the response that led to the exception being raised. 
+ - If a ```response``` is provided, ```parse()``` adds to the exception/log message from the response body
+ - Once a exception message is built, it is logged using the ```Client```'s ```MagentoLogger``` before being raised
