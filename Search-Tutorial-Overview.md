@@ -61,6 +61,7 @@ options = {
 options.update(kwargs)
 ```
 
+***
 
 ### Conditions
   - When making a search request, criteria is evaluated using ```{field}{condition}{value}```
@@ -80,6 +81,8 @@ options.update(kwargs)
 
 <br>
 
+*
+
 ### Filters and Filter Groups
 
 - Each filter specifies the `field`, `condition`, and `value` of the criteria
@@ -91,6 +94,8 @@ options.update(kwargs)
   - This also means if you try to search on multiple criteria, and your results looks kinda ✨glonky✨, this is probably why
 
 <br>
+
+*
 
 ### Sample Usage: Filters/Filter Groups
 
@@ -146,7 +151,9 @@ For more information please see the official Magento documentation: [Search usin
 ## Additional Methods
 Eventually, I will write the rest of this. And the other 4(?) classes in this module. How do people have time for all this
 
-
+***
+### 😨
+***
         
 ``` python    
     by_id(self, item_id: 'int   str') -> '{}'
