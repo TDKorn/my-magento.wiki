@@ -74,11 +74,36 @@ dict_api = Client(**json_dict, login=False)
 
 <br>
 
-## Manually Set the Access Token
+## Create a Client Without Credentials and Avoid Authentication
 
-If you'd like to use this package but your site doesn't use the standard token authentication endpoint/workflow (ex. it uses 2FA), you can simply generate the token as you normally would, then set the `Client` access token manually. This can be done multiple ways: 
+Initialize a ```Client``` with ```login=False``` to prevent calling ```authenticate()```
 
-1. Directly set the `ACCESS_TOKEN` on an already initialized `Client`. Verify it by calling `validate()`
+```python
+test_client = Client('','','',login=False)
+```
+
+Avoid calling ```token``` before setting the ```ACCESS_TOKEN``` attribute
+```python
+@property
+def token(self) -> str:
+    """Returns or generates access token"""
+    if not self.ACCESS_TOKEN:
+        self.authenticate()
+    return self.ACCESS_TOKEN
+```
+
+It will raise an ```AuthenticationError``` if valid credentials aren't set
+
+<br>
+
+## Create or Load a Client Then Manually Set the Access Token
+
+If your site uses a different authentication provider (ie. 2FA) and doesn't use the standard token authentication endpoint/workflow, you can simply generate the token as you normally would, then set the `Client` access token manually. 
+
+
+This can be done multiple ways: 
+
+#### 1. Directly set the `ACCESS_TOKEN` on an already initialized `Client`. Verify it by calling `validate()`
 
 ```python
 token = "fsdkjgnewofgnQ$r@FDN8FJ38NDJKIINvblbahgfjgjgjgjfjfASJHNAHKSJDNKJASFDhoeodiqwahhahahahr02389jfd3nm981"
@@ -86,7 +111,12 @@ api.ACCESS_TOKEN = token
 api.validate()
 ```
 
-2. Initialize the `Client` and specify the `token` parameter. Ensure to use `login=False` so no attempt is made to generate a token
+```bash
+>>> True
+```
+
+
+#### 2. Initialize the `Client` and specify the `token` parameter. Ensure to use `login=False` so no attempt is made to generate a token
 
 ```python
 api = magento.Client(
@@ -97,7 +127,37 @@ api = magento.Client(
   login=False   
 )
 ```
-3. Load the configuration from a previously saved pickle string, JSON string, or dictionary.
+
+
+#### 3. Load the configuration from a Client previously saved as pickle file (that had ```login=False``` at the time it was saved)
+
+```python
+with open('myClient.pickle', 'rb') as f:
+    api = Client.load(f.read())
+
+api.logger.info("HELLO")
+```
+
+```bash
+>>> 2022-06-16 04:48:45 INFO   |[ MyMagento | website_username ]|:  HELLO
+```
+
+#### 4. Load a Client from a JSON string/dictionary with all necessary parameters. ```login=False``` is mandatory
+
+```python
+config = {
+    'domain': 'website.com', 
+    'username': 'username', 
+    'password': 'password', 
+    'token': token,
+    'login': False
+}
+api = Client(**config)
+print(api.ACCESS_TOKEN)
+```
+```bash
+>>> fsdkjgnewofgnQ$r@FDN8FJ38NDJKIINvblbahgfjgjgjgjfjfASJHNAHKSJDNKJASFDhoeodiqwahhahahahr02389jfd3nm981
+```
 
 <br>
 
