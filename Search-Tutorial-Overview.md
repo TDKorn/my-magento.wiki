@@ -1,7 +1,7 @@
 The `search` module contains the base `SearchQuery` class, as well as all of its endpoint-specific subclasses.
 
 
-# magento.search.SearchQuery
+# SearchQuery
 
 
 ```python
