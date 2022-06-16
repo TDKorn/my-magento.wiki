@@ -4,7 +4,7 @@ Module containing the main ```Client``` class (for interacting with the API) as 
 
 
 
-## [magento.Client](https://github.com/TDKorn/my-magento/blob/main/magento/clients.py)
+## [```magento.Client```](https://github.com/TDKorn/my-magento/blob/main/magento/clients.py)
 This was literally taken from going like
 ```python
 help(client)
