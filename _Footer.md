@@ -1,1 +1,1 @@
-<a target=_blank href=https://github.com/TDKorn/my-magento/wiki>oh</a>
+<a target=_blank href=https://github.com/TDKorn/my-magento/wiki>Home</a>
